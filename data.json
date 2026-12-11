@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "habits": [
+    {
+      "id": "meditation",
+      "title": "Медитация",
+      "shortTitle": "Медитация",
+      "photo": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "read",
+      "title": "Читать 10 минут",
+      "shortTitle": "Чтение",
+      "photo": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "movement",
+      "title": "Телесная практика",
+      "shortTitle": "Практика",
+      "photo": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "water",
+      "title": "Вода — 2 литра",
+      "shortTitle": "Вода",
+      "photo": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "reels",
+      "title": "Рилс каждый день",
+      "shortTitle": "Рилс",
+      "photo": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=240&q=80"
+    }
+  ]
+}
