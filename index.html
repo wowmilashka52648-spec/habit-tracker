@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#eee1d3">
+<title>Мои привычки</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--ink:#39291f;--muted:#715748;--line:#d5beaa;--coffee:#704936;--paper:#fff8ee}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#eee1d3;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100%,520px);margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+section{margin-bottom:14px;padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.hero{padding:21px 18px;text-align:center;background:radial-gradient(ellipse at top,#fff4e5,#e7cdb5);box-shadow:inset 0 0 0 4px #ffffff45}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(29px,8vw,42px);margin:4px 0 8px}
+h2{font-size:24px;margin-bottom:8px}
+p{margin:5px 0}
+small,caption{color:var(--muted)}
+progress{width:100%;height:8px;display:block;margin:11px 0 4px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#d8bda7}
+progress::-webkit-progress-bar{background:#d8bda7}
+progress::-webkit-progress-value{background:var(--coffee)}
+progress::-moz-progress-bar{background:var(--coffee)}
+ul{padding:0;margin:0;list-style:none}
+li+li{border-top:1px solid #e8d9cb}
+.habit{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 1px;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.dot{width:29px;height:29px;flex:none;border:1px solid #9a7962;border-radius:50%;display:grid;place-items:center}
+[aria-pressed=true] .dot{background:var(--coffee);color:white;border-color:var(--coffee)}
+button:focus-visible{outline:2px solid var(--coffee);outline-offset:2px;border-radius:5px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;text-align:center}
+caption{text-align:left;margin-bottom:6px}
+th:first-child{width:34%;text-align:left;overflow-wrap:anywhere}
+th,td{padding:5px 0;border-bottom:1px solid #e8d9cb;font-weight:400}
+tbody tr:last-child>*{border-bottom:0}
+th small{display:block}
+.today{background:#f0dfce}
+.done{color:var(--coffee);font-weight:700}
+.retry{min-height:44px;padding:8px 14px;background:var(--coffee);color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}
+#storage-note{font-size:13px;color:var(--muted)}
+body{background:#eee1d3}
+main{width:min(100%,560px)}
+section{border-radius:8px;box-shadow:0 6px 20px #5738220b}
+.hero{position:relative;overflow:hidden;text-align:left;padding:24px 20px 19px;background:linear-gradient(115deg,#fff7eb 18%,#efd3bb 100%);box-shadow:none}
+.hero::before{content:"";position:absolute;right:-18px;top:-40px;width:148px;height:148px;border-radius:50%;background:#c96645;opacity:.87;pointer-events:none}
+.hero::after{content:"";position:absolute;right:13px;top:11px;width:75px;height:75px;border:1px solid #fff4e2;border-radius:50%;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero small{display:inline-block;padding-bottom:5px;border-bottom:1px solid #aa5a40}
+h1{font-size:clamp(34px,10vw,52px);letter-spacing:-.055em;max-width:250px;line-height:.98;margin:12px 0}
+h2{font-size:27px;letter-spacing:-.035em}
+progress{height:6px;margin-top:14px}
+.habit{min-height:61px;justify-content:flex-start}
+.habit .dot{margin-left:auto}
+.habit[aria-pressed=true] .dot{background:#963e25;border-color:#963e25}
+.illustration{position:relative;display:grid;place-items:center;overflow:hidden;flex:none;width:43px;height:43px;border-radius:4px;background:#edd3bc;color:#793d2b}
+.illustration::before,.illustration::after{content:"";position:absolute}
+.illustration.sleep{background:#e8c1aa}
+.sleep::before{width:20px;height:20px;border-radius:50%;box-shadow:-5px 5px 0 0 #873c28;transform:translate(2px,-3px)}
+.sleep::after{width:4px;height:4px;background:#fff7e8;border-radius:50%;top:10px;right:11px}
+.illustration.walk{background:#e1dbb9}
+.walk::before{width:37px;height:24px;bottom:-6px;background:#69714a;border-radius:50%;transform:rotate(-26deg)}
+.walk::after{width:10px;height:10px;top:9px;right:9px;border-radius:50%;background:#ab512f}
+.illustration.read::before,.illustration.read::after{width:13px;height:18px;top:12px;background:repeating-linear-gradient(#fff4df 0 4px,#c78766 4px 5px);border:1px solid #8f4a35}
+.read::before{left:8px;transform:skewY(12deg);border-radius:3px 1px 0 2px}
+.read::after{right:8px;transform:skewY(-12deg);border-radius:1px 3px 2px 0}
+.illustration:not(.sleep):not(.walk):not(.read)::before{width:16px;height:16px;border:1px solid currentColor;transform:rotate(45deg)}
+.today{background:#f4d8c5}
+.done{color:#963e25}
+#status{padding-block:10px;font-size:13px}
+#status .retry{min-height:36px;font-size:13px}
+@media(max-width:365px){.hero::before{right:-55px}.hero::after{right:-17px}}
+:root{--ink:#392437;--muted:#715568;--line:#ddc7cd;--coffee:#64344f;--paper:#fffaf6}
+body{background:#f1e4e9}
+.hero{background:#fffaf6;padding:0 0 18px}
+.hero::before,.hero::after{display:none}
+.hero>small,.hero>h1,.hero>p{margin-left:20px;margin-right:20px}
+.hero>small{margin-top:16px;border-color:#96788a}
+.hero>progress{width:calc(100% - 40px);margin-inline:20px}
+progress::-webkit-progress-bar{background:#e5cdd7}
+.cover{position:relative;background:linear-gradient(115deg,#d5aebc,#8b5a74 65%,#67734f);aspect-ratio:2/1;overflow:hidden}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 33%}
+.cover img[hidden]{display:none}
+.cover label{position:absolute;bottom:10px;right:10px;padding:8px 12px;border-radius:4px;background:#fffaf6;color:#51334a;font-size:13px;cursor:pointer}
+.cover:focus-within label{outline:2px solid #633650}
+.cover input{position:absolute;width:1px;height:1px;opacity:0}
+.illustration{display:block;width:62px;height:52px;object-fit:cover;background:#e8ced9}
+.habit[aria-pressed=true] .dot{background:#64344f;border-color:#64344f}
+.today{background:#ebd6df}
+.done{color:#485237}
+.cover{aspect-ratio:auto;min-height:110px;background:#e8ced9}
+.cover:has(img:not([hidden])){min-height:0}
+.cover img{height:auto;max-height:440px;object-fit:contain;object-position:center;background:#e8ced9}
+.cover{display:grid;justify-items:center;align-content:center;gap:8px;padding:12px;background:linear-gradient(130deg,#ead3dc,#f7e9ed)}
+.cover img{width:auto;max-width:100%;max-height:min(48vh,380px);border-radius:5px;box-shadow:0 7px 20px #4e294526}
+.cover label{position:relative;right:auto;bottom:auto;background:transparent;border:1px solid #b99aaa}
+#month-value{font:36px/1 Georgia,serif;color:#64344f}
+#month progress{margin-bottom:8px}
+
+.cover{display:block;min-height:0;padding:0 0 10px}
+.cover-frame{aspect-ratio: 2 / 1;overflow:hidden;background:radial-gradient(ellipse at 30% 15%,#f8e6e9,#ba8aa2 72%,#92677d)}
+.cover img{width:100%;height:100%;max-height:none;max-width:none;object-fit:cover;border-radius:0;box-shadow:none}
+.cover>label{display:inline-block;margin-top:8px}
+.cover details{padding:8px 18px 0;color:var(--muted);font-size:13px}
+.cover summary{cursor:pointer}
+.cover details label{display:grid;grid-template-columns:125px 1fr;align-items:center;text-align:left;border:0;padding:4px 0}
+.cover input[type=range]{position:static;width:100%;height:auto;opacity:1;accent-color:var(--coffee)}
+#photo-status{margin:8px 12px;color:var(--muted);font-size:13px}
+.habit-art{position:relative;display:grid;place-items:center;flex:none;width:62px;height:52px;border-radius:8px;overflow:hidden;background:#ead2df;font-size:26px}
+.habit-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.habit-photo-settings{margin-top:12px;color:var(--muted);font-size:13px}
+.habit-photo-settings summary{cursor:pointer}
+.habit-photo-settings label,.habit-photo-settings input{display:block;margin-top:8px;max-width:100%}
+.habit-art{width:60px;height:76px}
+.habit-art img{object-position:center 35%}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="title">
+<div class="cover"><div class="cover-frame"><img id="portrait" alt="Твоё фото" hidden></div><label>Фото обложки<input id="portrait-file" type="file" accept="image/*"></label><details id="crop" hidden><summary>Настроить кадр</summary><label>По горизонтали <input id="crop-x" type="range" min="0" max="100" value="50"></label><label>По вертикали <input id="crop-y" type="range" min="0" max="100" value="35"></label><label>Масштаб <input id="crop-zoom" type="range" min="100" max="220" value="100"></label></details><p id="photo-status" role="status" hidden></p></div><small>Сегодня · <span id="date"></span></small>
+<h1 id="title">Мои привычки</h1>
+<p id="count" aria-live="polite"></p>
+<progress id="progress" aria-label="Привычки на сегодня" hidden></progress>
+</section>
+<section id="status" role="status"><p id="message">Загружаю привычки…</p><button id="retry" class="retry" type="button" hidden>Повторить</button></section>
+<div id="tracker" hidden>
+<section id="month" aria-labelledby="month-heading">
+<h2 id="month-heading">Прогресс за месяц</h2>
+<p id="month-value"></p>
+<progress id="month-bar" max="100" aria-label="Прогресс за месяц"></progress>
+<small id="month-detail"></small>
+</section>
+<section aria-labelledby="habits-heading">
+<h2 id="habits-heading">Мои привычки</h2>
+<ul id="habits"></ul>
+<details class="habit-photo-settings">
+<summary>Фото привычек</summary>
+<label>Загрузить коллаж из пяти кадров <input id="habit-photo-file" type="file" accept="image/*"></label>
+<p id="habit-photo-status" role="status"></p>
+</details>
+<p id="storage-note" role="status" hidden></p>
+</section>
+<section aria-labelledby="week-heading">
+<h2 id="week-heading">Прогресс за неделю</h2>
+<table id="week"></table>
+</section>
+
+</div>
+</main>
+<script>
+const webApp = window.Telegram?.WebApp;
+webApp?.ready();
+webApp?.expand();
+
+const storageKey = 'habit-tracker.completions.v1';
+const dateLabel = document.getElementById('date');
+const count = document.getElementById('count');
+const progress = document.getElementById('progress');
+const tracker = document.getElementById('tracker');
+const statusPanel = document.getElementById('status');
+const message = document.getElementById('message');
+const retry = document.getElementById('retry');
+const habitList = document.getElementById('habits');
+const week = document.getElementById('week');
+const storageNote = document.getElementById('storage-note');
+const previewData = {
+  "version": 1,
+  "habits": [
+    {
+      "id": "meditation",
+      "title": "Медитация",
+      "shortTitle": "Медитация",
+      "photo": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "read",
+      "title": "Читать 10 минут",
+      "shortTitle": "Чтение",
+      "photo": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "movement",
+      "title": "Телесная практика",
+      "shortTitle": "Практика",
+      "photo": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "water",
+      "title": "Вода — 2 литра",
+      "shortTitle": "Вода",
+      "photo": "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=240&q=80"
+    },
+    {
+      "id": "reels",
+      "title": "Рилс каждый день",
+      "shortTitle": "Рилс",
+      "photo": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=240&q=80"
+    }
+  ]
+};
+const photoIds = ['meditation', 'read', 'movement', 'water', 'reels'];
+const habitPhotosKey = 'habit-tracker.habit-photos.v1';
+let habitPhotos = {};
+try {
+  habitPhotos = JSON.parse(localStorage.getItem(habitPhotosKey)) || {};
+} catch {}
+const habitPhotoStatus = document.getElementById('habit-photo-status');
+document.getElementById('habit-photo-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  const url = URL.createObjectURL(file);
+  habitPhotoStatus.textContent = 'Готовлю фотографии…';
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    if (image.naturalWidth / image.naturalHeight < 2) {
+      habitPhotoStatus.textContent = 'Выбери горизонтальный коллаж из пяти кадров в один ряд.';
+      return;
+    }
+    const canvas = document.createElement('canvas');
+    const width = image.naturalWidth / photoIds.length;
+    canvas.width = 180;
+    canvas.height = Math.min(360, Math.round(180 * image.naturalHeight / width));
+    const context = canvas.getContext('2d');
+    habitPhotos = Object.fromEntries(photoIds.map((id, index) => {
+      context.drawImage(image, width * index + 1, 0, width - 2, image.naturalHeight,
+        0, 0, canvas.width, canvas.height);
+      return [id, canvas.toDataURL('image/jpeg', 0.84)];
+    }));
+    render();
+    try {
+      localStorage.setItem(habitPhotosKey, JSON.stringify(habitPhotos));
+      habitPhotoStatus.textContent = 'Все пять фото сохранены на этом устройстве.';
+    } catch {
+      habitPhotoStatus.textContent = 'Фото добавлены. Сохранить их на устройстве не удалось.';
+    }
+  } catch {
+    habitPhotoStatus.textContent = 'Не удалось открыть коллаж. Попробуй PNG или JPG.';
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+});
+let habits = [];
+let marks = {};
+let displayedDate;
+
+const portrait = document.getElementById('portrait');
+const portraitFile = document.getElementById('portrait-file');
+const portraitKey = 'habit-tracker.portrait.v1';
+const crop = document.getElementById('crop');
+const photoStatus = document.getElementById('photo-status');
+const cropInputs = ['crop-x', 'crop-y', 'crop-zoom'].map(id => document.getElementById(id));
+const cropKey = 'habit-tracker.portrait.crop.v1';
+function applyCrop() {
+  const [x, y, zoom] = cropInputs.map(input => input.valueAsNumber);
+  portrait.style.objectPosition = `${x}% ${y}%`;
+  portrait.style.transformOrigin = `${x}% ${y}%`;
+  portrait.style.transform = `scale(${zoom / 100})`;
+}
+try {
+  const settings = JSON.parse(localStorage.getItem(cropKey));
+  if (Array.isArray(settings)) cropInputs.forEach((input, index) => {
+    if (Number.isFinite(settings[index])) input.value = settings[index];
+  });
+} catch {}
+for (const input of cropInputs) {
+  input.addEventListener('input', applyCrop);
+  input.addEventListener('change', () => {
+    try {
+      localStorage.setItem(cropKey, JSON.stringify(cropInputs.map(control => control.valueAsNumber)));
+    } catch { photoError('Не удалось сохранить кадр на устройстве.'); }
+  });
+}
+function photoError(message) {
+  photoStatus.textContent = message;
+  photoStatus.hidden = false;
+}
+function showPortrait(source) {
+  crop.hidden = false;
+  applyCrop();
+  portrait.src = source;
+  portrait.hidden = false;
+}
+try {
+  const savedPortrait = localStorage.getItem(portraitKey);
+  if (savedPortrait) showPortrait(savedPortrait);
+} catch {}
+portraitFile.addEventListener('change', () => {
+  const file = portraitFile.files[0];
+  if (!file) return;
+  portraitFile.value = '';
+  photoStatus.hidden = true;
+  const reader = new FileReader();
+  reader.onerror = () => photoError('Не удалось прочитать фото.');
+  reader.onload = () => {
+    const image = new Image();
+    image.onerror = () => photoError('Не удалось открыть фото. Попробуй JPG или PNG.');
+    image.onload = () => {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 960 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      const source = canvas.toDataURL('image/jpeg', 0.85);
+      showPortrait(source);
+      crop.open = true;
+      try { localStorage.setItem(portraitKey, source); }
+      catch { photoError('Фото видно сейчас. Сохранить его на устройстве не удалось.'); }
+    };
+    image.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+try {
+  marks = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (!marks || typeof marks !== 'object' || Array.isArray(marks)) marks = {};
+} catch {
+  storageNote.textContent = 'Хранилище недоступно. Проверь, сохраняются ли отметки после закрытия.';
+  storageNote.hidden = false;
+}
+
+function dateKey(date) {
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((value, index) => String(value).padStart(index === 0 ? 4 : 2, '0')).join('-');
+}
+
+function shiftDay(date, offset) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + offset, 12);
+}
+
+function make(tag, label) {
+  const element = document.createElement(tag);
+  if (label !== undefined) element.textContent = label;
+  return element;
+}
+
+function render() {
+  const now = new Date();
+  const today = dateKey(now);
+  displayedDate = today;
+  dateLabel.textContent = now.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+  if (!habits.length) return;
+
+  const focusedHabit = document.activeElement?.dataset.habit;
+  const completed = habits.filter(habit => marks[today]?.[habit.id] === true).length;
+  count.textContent = `Выполнено ${completed} из ${habits.length}`;
+  progress.max = habits.length;
+  progress.value = completed;
+  progress.hidden = false;
+
+  habitList.replaceChildren();
+  for (const habit of habits) {
+    const checked = marks[today]?.[habit.id] === true;
+    const item = make('li');
+    const button = make('button');
+    button.type = 'button';
+    button.className = 'habit';
+    button.dataset.habit = habit.id;
+    button.setAttribute('aria-pressed', String(checked));
+    const dot = make('span', checked ? '✓' : '');
+    dot.className = 'dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const art = {meditation:'🧘', read:'📖', movement:'🤸', water:'💧', reels:'🎬'};
+    const illustration = make('span', art[habit.id] || '✦');
+    illustration.className = 'habit-art';
+    illustration.setAttribute('aria-hidden', 'true');
+    if (habitPhotos[habit.id]) {
+      const photo = make('img');
+      photo.alt = '';
+      photo.hidden = true;
+      photo.addEventListener('load', () => { photo.hidden = false; });
+      photo.src = habitPhotos[habit.id];
+      illustration.append(photo);
+    }
+    button.append(illustration, make('span', habit.title), dot);
+    button.addEventListener('click', () => {
+      const currentDay = dateKey(new Date());
+      marks[currentDay] = {...marks[currentDay], [habit.id]: marks[currentDay]?.[habit.id] !== true};
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(marks));
+        storageNote.hidden = true;
+      } catch {
+        storageNote.textContent = 'Отметка действует до закрытия страницы. Сохранить её на устройстве не удалось.';
+        storageNote.hidden = false;
+      }
+      render();
+    });
+    item.append(button);
+    habitList.append(item);
+    if (focusedHabit === habit.id) button.focus({preventScroll:true});
+  }
+
+  const monday = shiftDay(now, -((now.getDay() + 6) % 7));
+  const days = Array.from({length:7}, (_, index) => shiftDay(monday, index));
+  const shortDate = date => date.toLocaleDateString('ru-RU', {day:'numeric', month:'short'});
+  const caption = make('caption', `${shortDate(days[0])} — ${shortDate(days[6])}`);
+  const head = make('thead');
+  const header = make('tr');
+  const first = make('th', 'Привычка');
+  first.scope = 'col';
+  header.append(first);
+  for (const day of days) {
+    const label = make('th', day.toLocaleDateString('ru-RU', {weekday:'short'}));
+    label.scope = 'col';
+    label.append(make('small', day.getDate()));
+    if (dateKey(day) === today) label.className = 'today';
+    header.append(label);
+  }
+  head.append(header);
+
+  const body = make('tbody');
+  for (const habit of habits) {
+    const row = make('tr');
+    const title = make('th', habit.shortTitle);
+    title.scope = 'row';
+    title.setAttribute('aria-label', habit.title);
+    row.append(title);
+    for (const day of days) {
+      const key = dateKey(day);
+      const done = marks[key]?.[habit.id] === true;
+      const cell = make('td', done ? '✓' : key > today ? '–' : '○');
+      cell.classList.toggle('today', key === today);
+      cell.classList.toggle('done', done);
+      cell.setAttribute('aria-label', done ? 'Выполнено' : key > today ? 'Будущий день' : 'Нет отметки');
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  week.replaceChildren(caption, head, body);
+
+  const firstDay = new Date(now.getFullYear(), now.getMonth(), 1, 12);
+  let monthDone = 0;
+  for (let offset = 0; offset < now.getDate(); offset++) {
+    const day = dateKey(shiftDay(firstDay, offset));
+    monthDone += habits.filter(habit => marks[day]?.[habit.id] === true).length;
+  }
+  const monthPossible = now.getDate() * habits.length;
+  const percentage = Math.round(100 * monthDone / monthPossible);
+  document.getElementById('month-value').textContent = percentage + '%';
+  document.getElementById('month-bar').value = percentage;
+  document.getElementById('month-detail').textContent =
+    monthDone + ' из ' + monthPossible + ' отметок с начала месяца по сегодня';
+}
+
+async function load() {
+  retry.hidden = true;
+  message.textContent = 'Загружаю привычки…';
+  try {
+    const response = await fetch('data.json?v=' + Date.now(), {cache:'no-store', signal:globalThis.AbortSignal?.timeout?.(8000)});
+    if (!response.ok) throw new Error('Data unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.habits) || !data.habits.length ||
+      !data.habits.every(habit => habit && /^[a-z][a-z0-9-]*$/.test(habit.id) &&
+        typeof habit.title === 'string' && typeof habit.shortTitle === 'string') ||
+      new Set(data.habits.map(habit => habit.id)).size !== data.habits.length) {
+      throw new Error('Invalid habits');
+    }
+    habits = data.habits;
+    render();
+    statusPanel.hidden = true;
+    tracker.hidden = false;
+  } catch {
+    habits = previewData.habits;
+    render();
+    tracker.hidden = false;
+    message.textContent = 'Открыт набор привычек для предпросмотра.';
+    retry.textContent = 'Загрузить из data.json';
+    retry.hidden = false;
+  }
+}
+
+retry.addEventListener('click', load);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && dateKey(new Date()) !== displayedDate) render();
+});
+setInterval(() => {
+  if (dateKey(new Date()) !== displayedDate) render();
+}, 30000);
+render();
+load();
+</script>
+</body>
+</html>
