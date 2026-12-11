@@ -117,6 +117,9 @@ progress::-webkit-progress-bar{background:#e5cdd7}
 .habit-photo-settings label,.habit-photo-settings input{display:block;margin-top:8px;max-width:100%}
 .habit-art{width:60px;height:76px}
 .habit-art img{object-position:center 35%}
+.week-help{font-size:13px;color:var(--muted);margin:0 0 8px}
+.week-mark{display:block;width:100%;min-height:36px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0}
+.week-mark:focus-visible{outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -129,12 +132,6 @@ progress::-webkit-progress-bar{background:#e5cdd7}
 </section>
 <section id="status" role="status"><p id="message">Загружаю привычки…</p><button id="retry" class="retry" type="button" hidden>Повторить</button></section>
 <div id="tracker" hidden>
-<section id="month" aria-labelledby="month-heading">
-<h2 id="month-heading">Прогресс за месяц</h2>
-<p id="month-value"></p>
-<progress id="month-bar" max="100" aria-label="Прогресс за месяц"></progress>
-<small id="month-detail"></small>
-</section>
 <section aria-labelledby="habits-heading">
 <h2 id="habits-heading">Мои привычки</h2>
 <ul id="habits"></ul>
@@ -145,8 +142,15 @@ progress::-webkit-progress-bar{background:#e5cdd7}
 </details>
 <p id="storage-note" role="status" hidden></p>
 </section>
+<section id="month" aria-labelledby="month-heading">
+<h2 id="month-heading">Прогресс за месяц</h2>
+<p id="month-value"></p>
+<progress id="month-bar" max="100" aria-label="Прогресс за месяц"></progress>
+<small id="month-detail"></small>
+</section>
 <section aria-labelledby="week-heading">
 <h2 id="week-heading">Прогресс за неделю</h2>
+<p class="week-help">Нажми на кружок или галочку, чтобы изменить отметку.</p>
 <table id="week"></table>
 </section>
 
@@ -342,7 +346,21 @@ function make(tag, label) {
   return element;
 }
 
+function toggleMark(key, habitId) {
+  if (key > dateKey(new Date())) return;
+  marks[key] = {...marks[key], [habitId]: marks[key]?.[habitId] !== true};
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(marks));
+    storageNote.hidden = true;
+  } catch {
+    storageNote.textContent = 'Отметка действует до закрытия страницы. Сохранить её на устройстве не удалось.';
+    storageNote.hidden = false;
+  }
+  render();
+}
+
 function render() {
+  const focusedMark = document.activeElement?.dataset.weekMark;
   const now = new Date();
   const today = dateKey(now);
   displayedDate = today;
@@ -383,15 +401,7 @@ function render() {
     button.append(illustration, make('span', habit.title), dot);
     button.addEventListener('click', () => {
       const currentDay = dateKey(new Date());
-      marks[currentDay] = {...marks[currentDay], [habit.id]: marks[currentDay]?.[habit.id] !== true};
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(marks));
-        storageNote.hidden = true;
-      } catch {
-        storageNote.textContent = 'Отметка действует до закрытия страницы. Сохранить её на устройстве не удалось.';
-        storageNote.hidden = false;
-      }
-      render();
+      toggleMark(currentDay, habit.id);
     });
     item.append(button);
     habitList.append(item);
@@ -426,15 +436,28 @@ function render() {
     for (const day of days) {
       const key = dateKey(day);
       const done = marks[key]?.[habit.id] === true;
-      const cell = make('td', done ? '✓' : key > today ? '–' : '○');
+      const cell = make('td');
       cell.classList.toggle('today', key === today);
       cell.classList.toggle('done', done);
-      cell.setAttribute('aria-label', done ? 'Выполнено' : key > today ? 'Будущий день' : 'Нет отметки');
+      if (key > today) {
+        cell.textContent = '–';
+        cell.setAttribute('aria-label', 'Будущий день');
+      } else {
+        const mark = make('button', done ? '✓' : '○');
+        mark.type = 'button';
+        mark.className = 'week-mark';
+        mark.dataset.weekMark = `${key}:${habit.id}`;
+        mark.setAttribute('aria-label', `${habit.title}, ${shortDate(day)}`);
+        mark.setAttribute('aria-pressed', String(done));
+        mark.addEventListener('click', () => toggleMark(key, habit.id));
+        cell.append(mark);
+      }
       row.append(cell);
     }
     body.append(row);
   }
   week.replaceChildren(caption, head, body);
+  if (focusedMark) [...week.querySelectorAll(".week-mark")].find(mark => mark.dataset.weekMark === focusedMark)?.focus({preventScroll:true});
 
   const firstDay = new Date(now.getFullYear(), now.getMonth(), 1, 12);
   let monthDone = 0;
